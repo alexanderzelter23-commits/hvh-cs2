@@ -1,0 +1,21 @@
+name: Build arena plugin
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build src/HvhArena/HvhArena.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HvhArena
+          path: src/HvhArena/bin/Release/net8.0/HvhArena.dll
+          if-no-files-found: error
