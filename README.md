@@ -3,7 +3,7 @@
 Custom symmetric arena game mode for a privately administered CS2 dedicated server. No client injection or anti-cheat bypass. All participants receive the same rules.
 
 ## Build
-.NET 8 SDK; run `dotnet build src/HvhArena/HvhArena.csproj -c Release`.
+.NET 10 SDK; run `dotnet build src/HvhArena/HvhArena.csproj -c Release`.
 
 ## Install
 Install Metamod and CounterStrikeSharp matching the pinned API version. Keep FollowCS2ServerGuidelines enabled. Copy HvhArena.dll into game/csgo/addons/counterstrikesharp/plugins/HvhArena/. Restart the private server. Use css_plugins list to verify loading. Players connect using normal CS2 clients.
